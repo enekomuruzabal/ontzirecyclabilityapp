@@ -1,1 +1,50 @@
-<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Recycling Self-Diagnostic Tool</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; }\n        #stepper { display: flex; justify-content: space-between; margin-bottom: 20px; }\n        .step { flex: 1; padding: 10px; border: 1px solid #ccc; text-align: center; }\n        .active { background-color: #4CAF50; color: white; }\n        form { display: flex; flex-direction: column; }\n        input, select { margin: 10px 0; padding: 8px; }\n        button { margin-top: 20px; padding: 10px; background-color: #007BFF; color: white; border: none; cursor: pointer; }\n    </style>\n</head>\n<body>\n    <h1>Recycling Self-Diagnostic Tool</h1>\n    <div id="stepper">\n        <div class="step active">Step 1: Packaging Identification</div>\n        <div class="step">Step 2: Component Characterization</div>\n        <div class="step">Step 3: Results</div>\n    </div>\n    <form id="diagnosticForm">\n        <div id="step1">\n            <label for="packagingType">Select Packaging Type:</label>\n            <select id="packagingType">\n                <option value="plastic">Plastic</option>\n                <option value="paper">Paper</option>\n                <option value="metal">Metal</option>\n                <option value="glass">Glass</option>\n            </select>\n            <label for="packagingWeight">Enter Packaging Weight (g):</label>\n            <input type="number" id="packagingWeight" required>\n            <button type="button" onclick="nextStep()">Next</button>\n        </div>\n        <div id="step2" style="display: none;">\n            <label for="componentType">Select Component Type:</label>\n            <select id="componentType">\n                <option value="label">Label</option>\n                <option value="cap">Cap</option>\n                <option value="liner">Liner</option>\n            </select>\n            <label for="componentWeight">Enter Component Weight (g):</label>\n            <input type="number" id="componentWeight" required>\n            <button type="button" onclick="calculateResults()">Calculate</button>\n        </div>\n        <div id="results" style="display: none;">\n            <h2>Results</h2>\n            <p id="recyclabilityRating"></p>\n            <p id="recommendations"></p>\n            <button type="button" onclick="restart()">Start Over</button>\n        </div>\n    </form>\n    <script>\n        function nextStep() {\n            document.getElementById('step1').style.display = 'none';\n            document.getElementById('step2').style.display = 'block';\n            document.querySelector('.active').classList.remove('active');\n            document.querySelectorAll('.step')[1].classList.add('active');\n        }\n        function calculateResults() {\n            const packagingWeight = parseFloat(document.getElementById('packagingWeight').value);\n            const componentWeight = parseFloat(document.getElementById('componentWeight').value);\n            const totalWeight = packagingWeight + componentWeight;\n            const rating = totalWeight > 100 ? 'Recyclable' : 'Not Recyclable';\n            const recommendations = rating === 'Recyclable' ? 'Recycle at designated centers.' : 'Check local guidelines for disposal.';\n            document.getElementById('recyclabilityRating').innerText = 'Recyclability Rating: ' + rating;\n            document.getElementById('recommendations').innerText = recommendations;\n            document.getElementById('step2').style.display = 'none';\n            document.getElementById('results').style.display = 'block';\n        }\n        function restart() {\n            document.getElementById('diagnosticForm').reset();\n            document.getElementById('results').style.display = 'none';\n            document.getElementById('step1').style.display = 'block';\n            document.querySelectorAll('.step')[1].classList.remove('active');\n            document.querySelector('.active').classList.add('active');\n        }\n    <\/script>\n</body>\n</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autodiagnostico de Reciclabilidad</title>
+    <style>
+        :root {
+            --primary-color: #6200ea;
+            --secondary-color: #03dac6;
+            --background-color: #f0f0f0;
+            --text-color: #000;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            padding: 20px;
+        }
+        h1 {
+            color: var(--primary-color);
+        }
+        /* Add more CSS styles as needed */
+    </style>
+    <script>
+        // JavaScript for calculations and conditional logic
+        function calculateRecyclability() {
+            // Implement calculation logic here
+        }
+    </script>
+</head>
+<body>
+    <h1>Autodiagnostico de Reciclabilidad</h1>
+    <div id="stepper">
+        <!-- Stepper implementation here -->
+    </div>
+    <form id="recyclability-form">
+        <!-- Form elements for input -->
+    </form>
+    <div id="results">
+        <!-- Results of the recyclability assessment -->
+    </div>
+    <script>
+        document.getElementById('recyclability-form').onsubmit = function(event) {
+            event.preventDefault();
+            calculateRecyclability();
+        };
+    </script>
+</body>
+</html>
